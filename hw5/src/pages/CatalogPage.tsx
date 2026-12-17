@@ -8,9 +8,17 @@ interface CatalogPageProps {
   products: Product[];
   isLoading: boolean;
   error: string;
+  favoriteIds: number[];
+  onToggleFavorite: (id: number) => void;
 }
 
-export function CatalogPage({ products, isLoading, error }: CatalogPageProps) {
+export function CatalogPage({
+  products,
+  isLoading,
+  error,
+  favoriteIds,
+  onToggleFavorite,
+}: CatalogPageProps) {
   const [appliedQuery, setAppliedQuery] = useState("");
 
   function handleSearch(query: string) {
@@ -70,7 +78,11 @@ export function CatalogPage({ products, isLoading, error }: CatalogPageProps) {
             </div>
 
             {filteredProducts.length > 0 ? (
-              <ProductList products={filteredProducts} />
+              <ProductList
+                products={filteredProducts}
+                favoriteIds={favoriteIds}
+                onToggleFavorite={onToggleFavorite}
+              />
             ) : (
               <p className="rounded-2xl border border-stone-200 bg-white px-5 py-6 text-sm text-stone-600 shadow-sm">
                 Ничего не найдено
